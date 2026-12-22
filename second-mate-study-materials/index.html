@@ -1,1 +1,35 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Mate FG Study Materials | Maritime Exam Pro</title>
+<meta name="description" content="Second Mate FG study dashboard with Bridge Equipment, Meteorology, Cargo Work, TCN, CN, Stability, Books, Notes and Mock Tests.">
+<link rel="canonical" href="https://maritimeexampro.com/second-mate-study-materials/">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<iframe
+ id="secondMateDashboard"
+ src="/"
+ title="Maritime Exam Pro Second Mate Dashboard">
+</iframe>
+
+<script>
+const dashboard=document.getElementById("secondMateDashboard");
+
+dashboard.addEventListener("load",function(){
+  try{
+    dashboard.contentWindow.openFolder(0);
+  }catch(error){
+    console.error("Second Mate dashboard could not open:",error);
+  }
+});
+</script>
+</body>
+</html>

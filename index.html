@@ -710,8 +710,12 @@ return String(v??"").replace(/[&<>"']/g,c=>({
 }
 
 function show(id){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll("main section, #aboutPage")
+.forEach(s=>s.classList.add("hidden"));
+
+const page=document.getElementById(id);
+if(page) page.classList.remove("hidden");
+
 window.scrollTo(0,0);
 }
 

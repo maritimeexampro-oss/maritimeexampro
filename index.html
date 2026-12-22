@@ -1385,7 +1385,7 @@ const title=document.getElementById("mockUploadTitle").value.trim();
 const q=document.getElementById("mockQuestionFile").files[0];
 const a=document.getElementById("mockSolutionFile").files[0];
 if(!title||!q||!a){msg.innerText="Enter paper title and select both PDF files.";return;}
-for(const f of [q,a])if(f.type!=="application/pdf"||f.size>20*1024*1024){msg.innerText="Both files must be PDF and maximum 20 MB each.";return;}
+for(const f of [q,a])if(f.type!=="application/pdf"||f.size>50*1024*1024){msg.innerText="Both files must be PDF and maximum 20 MB each.";return;}
 const base="mock-papers/"+slugs[subject]+"/"+Date.now()+"_"+safeFilePart(title);
 const questionPath=base+"_question.pdf",solutionPath=base+"_solution.pdf";
 msg.innerText="Uploading Question Paper...";

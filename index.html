@@ -447,7 +447,7 @@ font-size:14px;">
 <button class="secondary" onclick="show('subjectPage')">← Back</button>
 <div class="card">
 <h2>Mock Test</h2>
-<p>Subject: <b id="pdfMockSubject"></b></p>
+<p>Subject: <b id="pdfMockSubject"></b></p>do
 <div id="publishedPaperList">Loading papers...</div>
 </div>
 </section>
@@ -856,7 +856,19 @@ show("subjectPage");
 }
 
 function folderPath(type,subject){
-return type.toLowerCase()+"/"+slugs[subject];
+const folderSlugs={
+"F1":"f1",
+"F2":"f2",
+"F3":"f3",
+"Bridge Equipment":"bridge_equipment",
+"Meteorology":"meteorology",
+"Cargo Work":"cargo_work",
+"TCN":"tcn",
+"CN":"cn",
+"Stability":"stability"
+};
+
+return type.toLowerCase()+"/"+(folderSlugs[subject]||slugs[subject]);
 }
 
 function safeFilePart(s){

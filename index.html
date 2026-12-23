@@ -842,11 +842,24 @@ window.scrollTo(0,0);
 }
 
 function showAdminLogin(){
+document.querySelectorAll("main section, #aboutPage")
+.forEach(s=>s.classList.add("hidden"));
+
 document.getElementById("adminLogin").classList.remove("hidden");
 document.getElementById("adminDashboard").classList.add("hidden");
+
 document.getElementById("siteHeader").classList.add("hidden");
-document.querySelector("main").classList.add("hidden");
 document.getElementById("siteFooter").classList.add("hidden");
+
+document.querySelector("main").classList.add("hidden");
+
+// Hide top navigation bar
+document.querySelectorAll("body > div").forEach(el=>{
+if(el.classList.contains("intro-banner")){
+el.classList.add("hidden");
+}
+});
+
 window.scrollTo(0,0);
 }
 

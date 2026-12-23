@@ -1,7 +1,7 @@
-
 User-agent: *
-Allow: /$
 Disallow: /
+Allow: /$
+Allow: /sitemap.xml
 
 Sitemap: https://maritimeexampro.com/sitemap.xml
 

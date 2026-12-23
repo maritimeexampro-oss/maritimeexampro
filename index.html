@@ -727,7 +727,43 @@ const SUPABASE_KEY="sb_publishable_i3cT_eW3H90PJYlZze2d4Q_P5CaIxGD";
 const BUCKET="study-notes";
 const ADMIN_EMAIL="dheerajdeshwar5@gmail.com";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+// PASSWORD RESET HANDLER
+sb.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    document.getElementById("resetPasswordBox")?.classList.remove("hidden");
+    document.getElementById("adminLogin")?.classList.add("hidden");
+    document.querySelector("main")?.classList.add("hidden");
+    window.scrollTo(0, 0);
+  }
+});
 
+async function updateAdminPassword() {
+  const password = document.getElementById("newAdminPassword").value;
+  const confirmPassword = document.getElementById("confirmAdminPassword").value;
+  const msg = document.getElementById("resetPasswordMessage");
+
+  if (password.length < 8) {
+    msg.innerText = "Password must be at least 8 characters.";
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    msg.innerText = "Passwords do not match.";
+    return;
+  }
+
+  const { error } = await sb.auth.updateUser({ password });
+
+  if (error) {
+    msg.innerText = "Password update failed: " + error.message;
+    return;
+  }
+
+  msg.innerText = "Password updated successfully. You can now login.";
+  document.getElementById("resetPasswordBox").classList.add("hidden");
+  document.getElementById("adminLogin").classList.remove("hidden");
+  document.querySelector("main").classList.remove("hidden");
+}
 pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 const subjects=["Bridge Equipment","Meteorology","Cargo Work","TCN","CN","Stability"];

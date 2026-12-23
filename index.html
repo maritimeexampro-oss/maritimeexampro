@@ -584,7 +584,26 @@ Disclaimer
 <br>
 <br><button class="secondary" onclick="showAdminLogin()">Admin Login</button>
 </footer>
+<div id="resetPasswordBox" class="card hidden"
+style="max-width:430px;margin:25px auto">
 
+<h2>Set New Admin Password</h2>
+
+<label>New Password</label>
+<input id="newAdminPassword" type="password"
+placeholder="Enter new password">
+
+<label>Confirm New Password</label>
+<input id="confirmAdminPassword" type="password"
+placeholder="Enter password again">
+
+<button onclick="updateAdminPassword()">
+Update Password
+</button>
+
+<p id="resetPasswordMessage"></p>
+
+</div>
 <div id="adminLogin" class="card hidden" style="max-width:430px;margin:25px auto">
 <button class="secondary" onclick="show('home')">← Back</button>
 <h2>Admin Login</h2>
